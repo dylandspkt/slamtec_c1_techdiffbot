@@ -1,0 +1,16 @@
+[1.022s] Invoking command in '/home/devcon/slamtec_c1_techdiffbot/bumperbot_ws/build/bumperbot_bringup': PYTHONPATH=/home/devcon/slamtec_c1_techdiffbot/bumperbot_ws/build/bumperbot_bringup/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/devcon/slamtec_c1_techdiffbot/bumperbot_ws/install/bumperbot_bringup/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/devcon/slamtec_c1_techdiffbot/bumperbot_ws/build/bumperbot_bringup/build --no-deps symlink_data
+[1.374s] running develop
+[1.585s] running egg_info
+[1.585s] writing bumperbot_bringup.egg-info/PKG-INFO
+[1.585s] writing dependency_links to bumperbot_bringup.egg-info/dependency_links.txt
+[1.585s] writing entry points to bumperbot_bringup.egg-info/entry_points.txt
+[1.585s] writing requirements to bumperbot_bringup.egg-info/requires.txt
+[1.585s] writing top-level names to bumperbot_bringup.egg-info/top_level.txt
+[1.590s] reading manifest file 'bumperbot_bringup.egg-info/SOURCES.txt'
+[1.590s] writing manifest file 'bumperbot_bringup.egg-info/SOURCES.txt'
+[1.590s] running build_ext
+[1.590s] Creating /home/devcon/slamtec_c1_techdiffbot/bumperbot_ws/install/bumperbot_bringup/lib/python3.10/site-packages/bumperbot-bringup.egg-link (link to .)
+[1.592s] 
+[1.592s] Installed /home/devcon/slamtec_c1_techdiffbot/bumperbot_ws/build/bumperbot_bringup
+[1.592s] running symlink_data
+[1.636s] Invoked command in '/home/devcon/slamtec_c1_techdiffbot/bumperbot_ws/build/bumperbot_bringup' returned '0': PYTHONPATH=/home/devcon/slamtec_c1_techdiffbot/bumperbot_ws/build/bumperbot_bringup/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/devcon/slamtec_c1_techdiffbot/bumperbot_ws/install/bumperbot_bringup/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/devcon/slamtec_c1_techdiffbot/bumperbot_ws/build/bumperbot_bringup/build --no-deps symlink_data

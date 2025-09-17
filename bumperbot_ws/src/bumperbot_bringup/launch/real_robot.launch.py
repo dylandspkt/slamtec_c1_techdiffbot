@@ -193,6 +193,98 @@
 
 ##########
 
+# from launch import LaunchDescription
+# from launch_ros.actions import Node
+# from ament_index_python.packages import get_package_share_directory
+# from launch.actions import IncludeLaunchDescription
+# from launch.launch_description_sources import PythonLaunchDescriptionSource
+
+# import os
+
+# def generate_launch_description():
+#     package_name = 'bumperbot_bringup'
+
+#     # Hardware interface
+#     hardware_interface = IncludeLaunchDescription(
+#         PythonLaunchDescriptionSource(
+#             os.path.join(
+#                 get_package_share_directory(package_name),
+#                 'launch',
+#                 'hardware_interface.launch.py'
+#             )
+#         )
+#     )
+
+#     # Lidar driver
+#     laser_driver = Node(
+#         package='rplidar_ros',
+#         executable='rplidar_node',
+#         name='rplidar_node',
+#         parameters=[os.path.join(
+#             get_package_share_directory(package_name),
+#             'config',
+#             'rplidar_c1.yaml'
+#         )],
+#         output='screen'
+#     )
+
+#     # Static transform
+#     fake_odom = Node(
+#         package='tf2_ros',
+#         executable='static_transform_publisher',
+#         name='static_transform_publisher',
+#         output='screen',
+#         arguments=['0', '0', '0', '0', '0', '0', 'odom', 'base_footprint']
+#     )
+
+#     # Twist mux
+#     twist_mux = Node(
+#         package='twist_mux',
+#         executable='twist_mux',
+#         parameters=[os.path.join(
+#             get_package_share_directory(package_name),
+#             'config',
+#             'twist_mux.yaml'
+#         )],
+#         remappings=[('/cmd_vel_out', '/diff_cont/cmd_vel_unstamped')],
+#         output='screen'
+#     )
+
+#     # Controllers
+#     diff_drive_spawner = Node(
+#         package='controller_manager',
+#         executable='spawner',
+#         arguments=['diff_cont'],
+#     )
+
+#     joint_broad_spawner = Node(
+#         package='controller_manager',
+#         executable='spawner',
+#         arguments=['joint_broad'],
+#     )
+
+#     # Joystick
+#     joystick = IncludeLaunchDescription(
+#         PythonLaunchDescriptionSource(
+#             os.path.join(
+#                 get_package_share_directory(package_name),
+#                 'launch',
+#                 'joystick.control.launch.py'
+#             )
+#         )
+#     )
+
+#     return LaunchDescription([
+#         hardware_interface,
+#         laser_driver,
+#         fake_odom,
+#         twist_mux,
+#         diff_drive_spawner,
+#         joint_broad_spawner,
+#         joystick
+#     ])
+
+######################
 from launch import LaunchDescription
 from launch_ros.actions import Node
 from ament_index_python.packages import get_package_share_directory
@@ -200,9 +292,27 @@ from launch.actions import IncludeLaunchDescription
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 
 import os
+import xacro
 
 def generate_launch_description():
     package_name = 'bumperbot_bringup'
+
+    # URDF xử lý từ Xacro
+    urdf_file = os.path.join(
+        get_package_share_directory(package_name),
+        'urdf',
+        'bumperbot.urdf.xacro'
+    )
+    robot_description_config = xacro.process_file(urdf_file)
+    robot_desc = robot_description_config.toxml()
+
+    robot_state_publisher = Node(
+        package='robot_state_publisher',
+        executable='robot_state_publisher',
+        name='robot_state_publisher',
+        output='screen',
+        parameters=[{'robot_description': robot_desc}]
+    )
 
     # Hardware interface
     hardware_interface = IncludeLaunchDescription(
@@ -228,7 +338,7 @@ def generate_launch_description():
         output='screen'
     )
 
-    # Static transform
+    # Static transform (odom → base_footprint)
     fake_odom = Node(
         package='tf2_ros',
         executable='static_transform_publisher',
@@ -275,6 +385,7 @@ def generate_launch_description():
     )
 
     return LaunchDescription([
+        robot_state_publisher,   # 👈 thêm dòng này
         hardware_interface,
         laser_driver,
         fake_odom,
